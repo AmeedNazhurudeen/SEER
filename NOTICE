@@ -1,0 +1,7 @@
+Third-party material
+====================
+Vehicle meshes (ros2_ws/src/seer_model/meshes/frame.stl, thruster.stl) and images/seer_model.png are derived from the BlueROV2 and T200 models in
+HonuRobotics/bluerobotics_models, Copyright 2026 Honu Robotics, Apache License 2.0 (LICENSES/Apache-2.0.txt). Changes: converted to STL, axes converted, simplified.
+https://github.com/HonuRobotics/bluerobotics_models
+
+BlueROV2, T200 and BlueOS are products and names of Blue Robotics. This project is not affiliated with or endorsed by Blue Robotics.

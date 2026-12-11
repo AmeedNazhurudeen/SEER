@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SEER ROV control</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0d1b24;color:#e6eef2}
+main{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:20px} .card{background:#13293a;border-radius:8px;padding:12px;margin:10px 0}
+.badge{display:inline-block;padding:2px 10px;border-radius:10px;font-weight:600}
+.ok{background:#1f8a5f}.bad{background:#a82a2a}.idle{background:#555}
+table{width:100%;border-collapse:collapse}td,th{padding:3px 6px;text-align:left;border-bottom:1px solid #243b4d}
+kbd{background:#243b4d;border-radius:4px;padding:1px 6px}
+</style></head><body><main>
+<h1>SEER ROV control <small style="font-weight:400;color:#8aa">(2026 reconstruction, simulation-tested)</small></h1>
+<div class="card"><span id="state" class="badge idle">no telemetry</span> <span id="reason"></span>
+ &nbsp; link age: <span id="age">-</span></div>
+<div class="card"><b>Keys</b> (hold to move):
+ <kbd>W</kbd>/<kbd>S</kbd> surge &nbsp; <kbd>A</kbd>/<kbd>D</kbd> sway left/right &nbsp; <kbd>Q</kbd>/<kbd>E</kbd> yaw left/right &nbsp;
+ <kbd>R</kbd>/<kbd>F</kbd> up/down &nbsp; <kbd>Enter</kbd> arm &nbsp; <kbd>Esc</kbd> disarm &nbsp; <kbd>L</kbd> light on/off<br>
+ Thrust level: <input id="power" type="range" min="10" max="100" value="40"> <span id="pv">40</span>%</div>
+<div class="card"><b>Thrusters (µs)</b><table id="th"></table></div>
+<div class="card"><b>Plug-in modules</b><table id="mods"></table></div>
+<script>
+const keys = new Set(); let arm = false, light = 0;
+const power = document.getElementById('power'), pv = document.getElementById('pv');
+power.oninput = () => pv.textContent = power.value;
+addEventListener('keydown', e => {
+  if (e.repeat) return;
+  if (e.key === 'Enter') arm = true;
+  else if (e.key === 'Escape') arm = false;
+  else if (e.key.toLowerCase() === 'l') light = light ? 0 : 200;
+  else keys.add(e.key.toLowerCase());
+});
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+const ax = (p, n) => (keys.has(p) ? 1 : 0) - (keys.has(n) ? 1 : 0);
+setInterval(() => {
+  const k = power.value / 100;
+  const cmd = {arm, surge: ax('w','s')*k, sway: ax('a','d')*k, yaw: ax('q','e')*k, heave: ax('r','f')*k, roll: 0,
+               modules: {'light:0': {brightness: light}}};
+  fetch('/api/command', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(cmd)});
+}, 100);
+setInterval(async () => {
+  const r = await (await fetch('/api/telemetry')).json(), t = r.telemetry, s = document.getElementById('state');
+  if (!t || r.age > 2) { s.textContent = 'no telemetry'; s.className = 'badge idle'; return; }
+  s.textContent = t.armed ? 'ARMED' : 'DISARMED'; s.className = 'badge ' + (t.armed ? 'ok' : (t.leak ? 'bad' : 'idle'));
+  document.getElementById('reason').textContent = t.reason + (t.leak ? '  LEAK!' : '');
+  document.getElementById('age').textContent = t.link_age + ' s';
+  document.getElementById('th').innerHTML = Object.entries(t.thrusters).map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  document.getElementById('mods').innerHTML = Object.keys(t.modules).length
+    ? Object.entries(t.modules).map(([k,m]) => `<tr><td>${k}</td><td>${m.name}</td><td>0x${m.addr.toString(16)}</td><td>${JSON.stringify(m.reading)}</td></tr>`).join('')
+    : '<tr><td>none detected</td></tr>';
+}, 500);
+</script></main></body></html>

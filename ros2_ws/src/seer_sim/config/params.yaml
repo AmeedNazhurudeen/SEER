@@ -1,0 +1,12 @@
+# Simulation parameters. All physics numbers are PLACEHOLDERS (not measured on the real SEER).
+sim_world:
+  ros__parameters: {pool_half_x: 8.0, pool_half_y: 5.0, seabed_depth: 10.0, noise: 0.01}
+autopilot:
+  ros__parameters:
+    legs: [0.0, 1.5, 5.0, 0.5,  90.0, 1.5, 4.0, 0.5]     # [heading_deg, depth_m, duration_s, surge] per leg
+    warn_m: 1.5
+    stop_m: 0.7
+payload_manager:
+  ros__parameters: {initial_modules: ["light@0", "env@1"], scan_period_s: 1.0}
+ardusub_link:
+  ros__parameters: {connection: "tcp:127.0.0.1:5760", default_mode: "MANUAL"}

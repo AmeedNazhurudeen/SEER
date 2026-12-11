@@ -1,0 +1,9 @@
+build/
+install/
+log/
+seer_logs/
+sitl_run/
+__pycache__/
+.pytest_cache/
+*.pyc
+.sim.pid

@@ -1,0 +1,7 @@
+# Simulate plugging a module into a payload slot (0-7). module_type: light|env|arm|sonar_pod|camera_sled
+uint8 slot
+string module_type
+string name
+---
+bool success
+string message

@@ -1,0 +1,15 @@
+Part,Quantity,Role,Notes
+Frame plates (HDPE or aluminium),1 set,Frame,Open BlueROV2-style layout idea; thickness and cut list to be decided by the builder
+Acrylic tube + O-ring end caps,1,Electronics enclosure,Water-test empty before use; leak probe inside
+Brushless thruster (sealed) or in-house motor + duct + prop,6,Propulsion,4 horizontal at 45 deg in an X; 2 vertical. In-house thrusters need sealing and efficiency work
+ESC compatible with the chosen motors,6,Motor drive,Must support bidirectional (reversible) operation; calibrate 1100-1900 us
+Raspberry Pi,1,Onboard computer,Runs software/rov
+Arduino Uno/Nano class board,1,Thruster controller,Runs firmware/thruster_controller
+Arduino Nano or ATtiny-class board,1 per module,Module identity and driver,Runs firmware/module_node
+Leak sensor probe + pull-down resistor,1+,Safety,Wire to Arduino pin 2
+Underwater-rated 4-pin connectors,8,Module slots,5V GND SDA SCL
+Underwater-rated 2-pin connectors,as needed,Module power,For lights and gripper
+Battery + main power switch + fuse,1,Power,Fuse sized to total ESC current; add a surface-accessible cut-off
+Ethernet tether,1,Link to topside,Neutrally buoyant if possible
+USB camera (later phase),1,Video,Not part of the current software
+Buoyancy foam + ballast weights,set,Trim,Spend time on this first

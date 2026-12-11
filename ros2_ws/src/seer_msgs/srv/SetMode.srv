@@ -1,0 +1,4 @@
+string mode            # MANUAL | STABILIZE | ALT_HOLD (ArduSub flight modes)
+---
+bool success
+string message
