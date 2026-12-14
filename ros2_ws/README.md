@@ -2,6 +2,14 @@
 
 SEER (also published as AMROV). Reconstruction written in Dec 2026, **simulation-tested only, never run on a real SEER**.
 
+```mermaid
+flowchart LR
+    M[seer_msgs<br/>messages and services] --> R[seer_robot<br/>nodes and logic]
+    M --> S[seer_sim<br/>launch and settings]
+    D[seer_model<br/>URDF and meshes] --> S
+    R --> S
+```
+
 | Package | Contents |
 |---|---|
 | `seer_msgs` | 7 messages, 3 services (module card/list/command, thruster PWM, vehicle state, alerts, autopilot state; plug/unplug/set-mode) |
